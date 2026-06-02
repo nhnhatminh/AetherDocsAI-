@@ -1,0 +1,6 @@
+langchain==0.1.12
+langchain-community==0.0.28
+langchain-google-genai==1.0.1
+chromadb==0.4.24
+pypdf==4.1.0
+python-dotenv==1.0.1
