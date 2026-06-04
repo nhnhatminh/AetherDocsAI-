@@ -1,0 +1,24 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-main: #111111;
+  --bg-sidebar: #161616;
+  --bg-card: #1c1c1c;
+  --border-color: #2c2c2c;
+  --text-primary: #ffffff;
+  --text-secondary: #9ca3af;
+  --accent-green: #10b981;
+  --accent-orange: #f97316;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  overflow: hidden;
+  height: 100vh;
+}

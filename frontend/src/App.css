@@ -1,0 +1,28 @@
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-main);
+}
+
+.dashboard-layout__sidebar {
+  background-color: var(--bg-sidebar);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-layout__content {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: relative;
+}
+
+.sidebar-placeholder,
+.content-placeholder {
+  padding: 20px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
