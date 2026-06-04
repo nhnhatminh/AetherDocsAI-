@@ -1,0 +1,66 @@
+.welcome-screen {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 24px;
+  max-width: 800px;
+  margin: auto;
+  width: 100%;
+}
+
+.welcome-screen__hero {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.welcome-screen__title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.welcome-screen__title--highlight {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.welcome-screen__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+.welcome-screen__card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.welcome-screen__card:hover {
+  background-color: #222222;
+  border-color: #3d3d3d;
+}
+
+.welcome-screen__card-text {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.welcome-screen__card-arrow {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-left: 12px;
+}

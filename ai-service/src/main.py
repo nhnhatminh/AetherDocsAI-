@@ -19,7 +19,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-print("[BOOTSTRAP] Loading RAG Engine components into memory...")
+print("Loading RAG Engine components into memory...")
 rag_instance = RAGEngine()
 
 
