@@ -16,7 +16,10 @@ VECTOR_DB_DIR = os.path.join(os.path.dirname(__file__), "../data/vector_db")
 def run_pipeline():
     print("[INFO] Starting Data Ingestion Pipeline with Gemini...")
 
-    if not os.path.exists(INPUT_DIR) or len(os.listdir(INPUT_DIR)) == 0:
+    os.makedirs(INPUT_DIR, exist_ok=True)
+    os.makedirs(VECTOR_DB_DIR, exist_ok=True)
+
+    if len(os.listdir(INPUT_DIR)) == 0:
         print(
             f"[ERROR] Please add PDF files into {INPUT_DIR} directory before running."
         )

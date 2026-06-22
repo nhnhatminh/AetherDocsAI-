@@ -42,9 +42,41 @@
   font-weight: 500;
 }
 
-.top-header__avatar {
-  width: 32px;
-  height: 32px;
-  background-color: #3b82f6;
-  border-radius: 50%;
+.top-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.top-header__user-info {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.top-header__username {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.top-header__role {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.top-header__logout-btn {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: #ef4444;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.top-header__logout-btn:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
 }

@@ -18,6 +18,7 @@ ai-service/data/input/*
 
 backend/node_modules/
 backend/.env
+backend/data/
 
 frontend/node_modules/
 frontend/dist/

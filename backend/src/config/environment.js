@@ -13,5 +13,6 @@ for (const variable of requiredEnvVariables) {
 
 export const env = {
   port: process.env.PORT || 5000,
-  aiServiceUrl: process.env.AI_SERVICE_URL
+  aiServiceUrl: process.env.AI_SERVICE_URL,
+  jwtSecret: process.env.JWT_SECRET || 'aether-docs-secret-key-321-abc'
 };

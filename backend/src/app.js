@@ -2,8 +2,12 @@ import express from 'express';
 import cors from 'cors';
 import rootRouter from './routes/index.js';
 import { errorMiddleware } from './middlewares/error.middleware.js';
+import { dbService } from './services/db.service.js';
 
 const app = express();
+
+// Initialize users database and seed accounts
+dbService.init();
 
 app.use(cors({ origin: '*' }));
 app.use(express.json());

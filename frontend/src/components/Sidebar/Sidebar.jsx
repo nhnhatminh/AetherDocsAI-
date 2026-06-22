@@ -1,7 +1,54 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Sidebar.css";
 
-const Sidebar = () => {
+const Sidebar = ({ user, token }) => {
+  const [uploadStatus, setUploadStatus] = useState("");
+  const [isUploading, setIsUploading] = useState(false);
+
+  const handleFileChange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    if (file.type !== "application/pdf") {
+      setUploadStatus("Lỗi: Chỉ nhận file PDF");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", file);
+
+    setIsUploading(true);
+    setUploadStatus("Đang tải tệp lên...");
+
+    try {
+      const response = await fetch("http://localhost:5000/api/documents/upload", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${token}`
+        },
+        body: formData
+      });
+
+      const data = await response.json();
+
+      if (response.ok && data.status === "success") {
+        setUploadStatus("Tải lên xong! Đang phân tích...");
+        // Simulated progress update for ingestion pipeline
+        setTimeout(() => {
+          setUploadStatus("Đã nạp vector thành công!");
+          // Reset status after a delay
+          setTimeout(() => setUploadStatus(""), 4000);
+        }, 5000);
+      } else {
+        setUploadStatus(`Lỗi: ${data.detail || "Không thể nạp tệp."}`);
+      }
+    } catch (error) {
+      setUploadStatus("Lỗi kết nối API Gateway.");
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
   return (
     <div className="sidebar">
       <div className="sidebar__brand">
@@ -10,6 +57,31 @@ const Sidebar = () => {
       </div>
 
       <div className="sidebar__nav">
+        {user && user.role === "admin" && (
+          <div className="sidebar__section sidebar__section--admin">
+            <span className="sidebar__section-title" style={{ color: "var(--accent-green)", fontWeight: "600" }}>
+              ADMIN PORTAL
+            </span>
+            <div className="sidebar__upload-box">
+              <label className="sidebar__upload-label">
+                <span>📁 Tải lên tài liệu PDF</span>
+                <input
+                  type="file"
+                  accept=".pdf"
+                  onChange={handleFileChange}
+                  disabled={isUploading}
+                  style={{ display: "none" }}
+                />
+              </label>
+              {uploadStatus && (
+                <div className={`sidebar__upload-status ${uploadStatus.includes("Lỗi") || uploadStatus.includes("thất bại") ? "sidebar__upload-status--error" : ""}`}>
+                  {uploadStatus}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
         <div className="sidebar__section">
           <span className="sidebar__section-title">GET STARTED</span>
           <ul className="sidebar__list">
