@@ -1,9 +1,10 @@
 import os
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, BackgroundTasks
 from pydantic import BaseModel, Field
 from fastapi.middleware.cors import CORSMiddleware
 from rag_engine import RAGEngine
+from ingestion import run_pipeline
 
 app = FastAPI(
     title="RAG AI Assistant Core Service",
@@ -40,6 +41,12 @@ class ChatResponse(BaseModel):
 @app.get("/health")
 def health_check():
     return {"status": "healthy", "service": "ai-service"}
+
+
+@app.post("/api/ai/ingest")
+async def trigger_ai_ingestion(background_tasks: BackgroundTasks):
+    background_tasks.add_task(run_pipeline)
+    return {"status": "success", "detail": "Data ingestion pipeline started in the background."}
 
 
 @app.post("/api/ai/chat", response_model=ChatResponse)
